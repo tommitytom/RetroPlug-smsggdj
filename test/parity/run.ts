@@ -2,6 +2,8 @@
 // golden records. Not a *.test.ts, so the harness strips it beside the tests and runs none of it. `cli`, `envWith` and
 // `text` are test/cli/rig.ts's, flat here so this folder imports no other; `fnv1a64Hex` is RetroPlug's
 // (test-native/kit/sources.ts), copied.
+import { keepAlive } from "retroplug-cli";
+
 interface ByteStream {
   getReader(): { read(): Promise<{ done: boolean; value?: Uint8Array }> };
 }
@@ -36,11 +38,14 @@ async function text(stream: ByteStream | null): Promise<string> {
 }
 
 /** `retroplug-cli <args>` as a child of this test (its render tool), under this run's environment and pack path, or
- *  under `env` (the child's whole environment) when given. */
+ *  under `env` (the child's whole environment) when given. A file waiting on a child is past the host's bounded pump
+ *  (about 10 s of waiting, then "session did not complete"), so it opts into the run-until-exit pump first, as
+ *  group.ts does: the harness ends the session with tjs.exit when its cases are done. */
 export async function cli(
   args: string[],
   env?: Record<string, string>,
 ): Promise<{ status: number; out: string; err: string }> {
+  keepAlive();
   const opts = { stdout: "pipe" as const, stderr: "pipe" as const };
   const child = tjs.spawn([tjs.exePath, ...args], env ? { ...opts, env } : opts);
   const [out, err, st] = await Promise.all([text(child.stdout), text(child.stderr), child.wait()]);

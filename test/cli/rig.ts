@@ -2,7 +2,7 @@
 // test/roms, which tools/ci.sh passes), the CLI itself as a child (its render tool), the
 // pack's halves by name, and a file of the pack's folder. Not a *.test.ts, so the harness strips it beside the tests
 // and runs none of it.
-import { hostArgs, type Session } from "retroplug-cli";
+import { hostArgs, keepAlive, type Session } from "retroplug-cli";
 
 interface ByteStream {
   getReader(): { read(): Promise<{ done: boolean; value?: Uint8Array }> };
@@ -60,11 +60,14 @@ async function text(stream: ByteStream | null): Promise<string> {
 }
 
 /** `retroplug-cli <args>` as a child of this test (its render tool, say), under this run's environment and pack path,
- *  or under `env` (the child's whole environment) when given. */
+ *  or under `env` (the child's whole environment) when given. A file waiting on a child is past the host's bounded
+ *  pump (about 10 s of waiting, then "session did not complete"), so it opts into the run-until-exit pump first, as
+ *  test/parity/group.ts does: the harness ends the session with tjs.exit when its cases are done. */
 export async function cli(
   args: string[],
   env?: Record<string, string>,
 ): Promise<{ status: number; out: string; err: string }> {
+  keepAlive();
   const opts = { stdout: "pipe" as const, stderr: "pipe" as const };
   const child = tjs.spawn([tjs.exePath, ...args], env ? { ...opts, env } : opts);
   const [out, err, st] = await Promise.all([text(child.stdout), text(child.stderr), child.wait()]);
