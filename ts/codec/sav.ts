@@ -1,6 +1,6 @@
 // The SMDJ4 battery image: superblock + a packed 32-entry directory + an RLE heap.
 //
-// Format reference: /workspaces/smsggdj/SAVEFORMAT.md, with tools/smdj4.js as the executable oracle
+// Format reference: smsggdj's own SAVEFORMAT.md, with tools/smdj4.js as the executable oracle
 // (its own self-test prints ALL PASS). Every op here is BYTE-LEVEL over the image and returns a NEW
 // image, matching the SongCatalog contract - the decoded-song model is deliberately never involved in
 // song management, because a lossy round-trip through it would silently rewrite songs the user only

@@ -1,6 +1,6 @@
 // The SMDJ4 battery image: directory, heap placement, compaction, and the currently-loaded slot.
 //
-// Placement was certified byte-identical to /workspaces/smsggdj/tools/smdj4.js `buildSav` during
+// Placement was certified byte-identical to smsggdj's own tools/smdj4.js `buildSav` during
 // authoring - 1/2/3/4 songs, sparse and store-raw, the bank bump, both SRAM-FULL cases, and 8/16/32 KB
 // carts - and the oracle's `readSav` reads images this module writes. What is pinned here is the
 // behaviour that certification cannot cover: the incremental ops (delete / reorder / import / add),

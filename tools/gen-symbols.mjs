@@ -5,9 +5,10 @@
 //
 //   wlalink -S build/linkfile build/smsggdj.sms      # writes build/smsggdj.sym
 //
-// then, here:
+// then, here (SMSGGDJ_SYM defaults to ../smsggdj/build/smsggdj.sym, a checkout of
+// https://github.com/little-scale/smsggdj beside this repo):
 //
-//   SMSGGDJ_SYM=/workspaces/smsggdj/build/smsggdj.sym SMSGGDJ_VERSION=0.45 \
+//   SMSGGDJ_SYM=../smsggdj/build/smsggdj.sym SMSGGDJ_VERSION=0.45 \
 //     node tools/gen-symbols.mjs
 //
 // Nothing in the smsggdj repo changes - the flag is passed at generation time rather than baked into
@@ -16,14 +17,14 @@
 // The run MERGES: the named version is added or replaced and every other version already in the file is
 // kept verbatim, so a new smsggdj release is one run, not a rewrite.
 //
-// IMPORTANT, and the same trap gen-risa-symbols.mjs documents: a LOCAL build is not byte-identical to
+// IMPORTANT, and the same trap RetroPlug's gen-risa-symbols.mjs documents: a LOCAL build is not byte-identical to
 // the shipped ROM (v0.45 built here hashes 04696fa0…, the vendored binary 3af4a0d1…), so these
 // addresses are a claim about a build, not proof about the binary users run. They must then be
 // certified against the SHIPPED ROM on a real core - see test/cli/sms-layout.test.ts, which writes
 // echo_mode and asserts the AUDIO changes. Wrong addresses fail there.
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 
-const SYM = process.env.SMSGGDJ_SYM || "/workspaces/smsggdj/build/smsggdj.sym";
+const SYM = process.env.SMSGGDJ_SYM || "../smsggdj/build/smsggdj.sym";
 const OUT = new URL("../ts/runtime/symbols.generated.ts", import.meta.url);
 
 // The RAM labels a host-side load needs. wave_ram is the working-song block base; song_name and

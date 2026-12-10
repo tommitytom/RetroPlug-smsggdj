@@ -7,7 +7,7 @@
 //     bit 7 = 0  ->  literal run: copy the next (c & 0x7F) + 1 units verbatim   (1..128 units)
 //     bit 7 = 1  ->  repeat  run: read 1 unit, emit it (c & 0x7F) + 2 times     (2..129 units)
 //
-// Ported from /workspaces/smsggdj/tools/rle.js, which is itself cross-checked against the on-cart Z80
+// Ported from smsggdj's own tools/rle.js, which is itself cross-checked against the on-cart Z80
 // codec (src/rle.asm) by tools/rletest.py + rle_z80mirror.py. `compress` is byte-identical to that
 // reference - certified over a corpus during authoring and pinned by frozen vectors in
 // test/cli/rle.test.ts, the same oracle discipline used for the LSDj sav codec against liblsdj.

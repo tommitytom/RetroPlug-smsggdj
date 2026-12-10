@@ -1,6 +1,6 @@
 // The SMDJ4 RLE codec, pinned against smsggdj's reference implementation.
 //
-// `rleCompress` was certified BYTE-IDENTICAL to /workspaces/smsggdj/tools/rle.js over a corpus during
+// `rleCompress` was certified BYTE-IDENTICAL to smsggdj's own tools/rle.js over a corpus during
 // authoring - the real demo song (6,912 -> 722), all-zero, all-empty-step, pseudo-random, every run
 // boundary, and cross-decode in both directions (their decoder reads our stream and ours reads theirs).
 // The vectors below are frozen from that oracle so the test does not depend on the sibling repo, which
