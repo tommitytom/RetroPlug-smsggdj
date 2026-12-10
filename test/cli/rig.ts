@@ -1,5 +1,5 @@
-// What smsggdj's CLI tests share: the ROMs a run is given (`retroplug-cli test test/cli -- --roms <dir>`: RetroPlug's
-// resources/roms in its tree, the repo's test/roms in the cart's), the CLI itself as a child (its render tool), the
+// What smsggdj's CLI tests share: the ROMs a run is given (`retroplug-cli test test/cli -- --roms <dir>`: the repo's
+// test/roms, which tools/ci.sh passes), the CLI itself as a child (its render tool), the
 // pack's halves by name, and a file of the pack's folder. Not a *.test.ts, so the harness strips it beside the tests
 // and runs none of it.
 import { hostArgs, type Session } from "retroplug-cli";

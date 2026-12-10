@@ -44,7 +44,7 @@ const dense = (seed: number): Uint8Array => {
   }
   return b;
 };
-const names = (sav: Uint8Array): string[] => listSongs(sav).map((s) => s.name);
+const names = (sav: Uint8Array): string[] => listSongs(sav).map((s: { name: string }) => s.name);
 
 test("a built image is readable, listed, and round-trips every block", () => {
   const sav = buildSav([

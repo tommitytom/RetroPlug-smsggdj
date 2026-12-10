@@ -1,5 +1,5 @@
-// The ROMs a parity run is given (`retroplug-cli test test/parity -- --roms <dir>`: RetroPlug's resources/roms in its
-// tree, the repo's test/roms in the cart's). Not a *.test.ts, so the harness strips it beside the tests and runs none
+// The ROMs a parity run is given (`retroplug-cli test test/parity -- --roms <dir>`: the repo's test/roms, which
+// tools/ci.sh passes). Not a *.test.ts, so the harness strips it beside the tests and runs none
 // of it. As test/cli/rig.ts's.
 import { hostArgs } from "retroplug-cli";
 

@@ -134,7 +134,7 @@ function tagOf(b: Uint8Array): { tag: number; drift: boolean } {
   return { tag: t, drift: b[GROOVE] !== 0 };
 }
 function echoIdx(e: Uint8Array): number {
-  for (let k = 0; k < ECHO.length; k++) if (ECHO[k].every((x, i) => x === e[i])) return k;
+  for (let k = 0; k < ECHO.length; k++) if (ECHO[k].every((x: number, i: number) => x === e[i])) return k;
   return -1;
 }
 const nameBytes = (s: string): Uint8Array => Uint8Array.from({ length: 8 }, (_, i) => (i < s.length ? s.charCodeAt(i) : 0x20));
@@ -161,7 +161,7 @@ function encodeRam(r: Ram): Uint8Array {
   const ram = smsggdjRam(L, { block: blockOf(r.song.tag, r.song.drift), edited: r.edited, booted: r.booted });
   ram.set(nameBytes(r.song.name), L.name);
   ram.set(ECHO[r.song.echo < 0 ? 0 : r.song.echo], L.echo);
-  CFG.forEach((o, i) => (ram[o] = r.settings[i]));
+  CFG.forEach((o: number, i: number) => (ram[o] = r.settings[i]));
   ram[L.playState] = r.playing ? 1 : 0;
   return ram;
 }
@@ -170,7 +170,7 @@ function decodeRam(ram: Uint8Array): Ram {
     song: { ...tagOf(ram.subarray(L.song, L.song + SMDJ4_BLOCK_LEN)), name: displayName(ram.subarray(L.name, L.name + 8)), echo: echoIdx(ram.subarray(L.echo, L.echo + 8)) },
     edited: ram[L.edited] !== 0,
     booted: ram[L.booted] === 1,
-    settings: CFG.map((o) => ram[o]),
+    settings: CFG.map((o: number) => ram[o]),
     playing: ram[L.playState] !== 0,
   };
 }
@@ -200,10 +200,10 @@ function optsBlock(s: number[]): Uint8Array {
 }
 function decodeDir(sram: Uint8Array): Dir {
   const cfg = readConfig(sram);
-  const opts = cfg ? Array.from(cfg) : null;
+  const opts = cfg ? Array.from(cfg as ArrayLike<number>) : null;
   if (!isSmsggdjSav(sram)) return { songs: [], opts };
   const p = packDirectory(sram);
-  const songs = listSongs(p).map((s) => {
+  const songs = listSongs(p).map((s: { index: number; name: string }) => {
     const b = readSongBlock(p, s.index);
     return { ...(b ? tagOf(b) : { tag: -2, drift: false }), name: s.name, echo: echoIdx(readSongEcho(p, s.index)!) };
   });

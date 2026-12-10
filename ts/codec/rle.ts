@@ -10,7 +10,7 @@
 // Ported from /workspaces/smsggdj/tools/rle.js, which is itself cross-checked against the on-cart Z80
 // codec (src/rle.asm) by tools/rletest.py + rle_z80mirror.py. `compress` is byte-identical to that
 // reference - certified over a corpus during authoring and pinned by frozen vectors in
-// packages/smsggdj/ts/test/rle.test.ts, the same oracle discipline used for the LSDj sav codec against liblsdj.
+// test/cli/rle.test.ts, the same oracle discipline used for the LSDj sav codec against liblsdj.
 // Do not "improve" the packer: the cart decodes whatever we write, but a stream this repo can produce
 // and `tools/savetool.html` cannot read would be a silent interop break.
 //

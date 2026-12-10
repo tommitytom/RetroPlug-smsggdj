@@ -1,5 +1,5 @@
-// The metronome song and SMDJ4 battery the cart's tests author: the copy Mesen's tests carry (RetroPlug's
-// test-native/smsSyncSong.ts keeps one for its Reaper author until part 6c-2); a pure helper with no imports.
+// The metronome song and SMDJ4 battery the cart's tests author: the copy Mesen's tests carry (RetroPlug keeps one
+// for its Reaper author, test-native/smsSyncSong.ts); a pure helper with no imports.
 // A minimal smsggdj SMDJ4 battery image carrying a one-hit-per-beat metronome, for the host-sync
 // guards and the real-Reaper drift render. The SMS twin of risaSyncSong.ts, and test-only for the same
 // reason: SMS has no Songs menu yet, so there is nothing in `src/` that would justify a shipping codec.
