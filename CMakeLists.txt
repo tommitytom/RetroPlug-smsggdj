@@ -1,5 +1,5 @@
 # smsggdj's RetroPlug pack, built on its own against the pack SDK: tools/ci.sh configures this file with
-# RetroPlugSDK_DIR set to the SDK's cmake/ folder. TypeScript only (its app, ui and protocol halves), and it carries no
+# RetroPlugSDK_DIR set to the SDK's cmake/ folder. TypeScript only (its app, ui and protocol parts), and it carries no
 # ROM: smsggdj's ROMs are little-scale's to publish, on smsggdj's own releases page. C and C++ are enabled because the
 # SDK's config defines its testing libraries, though nothing of this pack compiles.
 cmake_minimum_required(VERSION 3.27...3.31)  # 3.27: what RetroPlug's root requires; it also sets CMP0091 NEW
@@ -12,4 +12,4 @@ project(retroplug-smsggdj LANGUAGES C CXX)
 
 find_package(RetroPlugSDK REQUIRED CONFIG)
 retroplug_package(smsggdj DIR "${CMAKE_CURRENT_SOURCE_DIR}")
-retroplug_pack(smsggdj TS_HALVES)
+retroplug_pack(smsggdj TS_PARTS)
