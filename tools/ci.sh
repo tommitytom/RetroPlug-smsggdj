@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Builds and tests smsggdj's RetroPlug pack on its own against a RetroPlug pack SDK (tools/fetch-sdk.sh): the
-# typecheck of ts/ and of the tests (test/cli, test/parity) against the SDK's declarations, the pack (its TS halves),
+# typecheck of ts/ and of the tests (test/cli, test/parity) against the SDK's declarations, the pack (its TS parts),
 # checks on what it carries, then the CLI tests (test/cli) and the exact goldens (test/parity, deterministic) on the
 # SDK's retroplug-cli with the Mesen release mesen.json pins and the built pack on its pack path, on the ROMs in
 # test/roms, and last the .rppack. The repo's CI runs it on every pack platform against the SDK sdk.json pins and
@@ -39,7 +39,7 @@ for name in smsggdj_v0_45.sms smsggdj_v0_45.gg smsggdj_v0_45.sav LICENSE-smsggdj
 	[ -s "$roms/$name" ] || fail "test/roms/$name is missing"
 done
 
-# The typecheck: the SDK's tsconfig extended over ts/ as the halves are bundled, then over the tests with ES2022
+# The typecheck: the SDK's tsconfig extended over ts/ as the parts are bundled, then over the tests with ES2022
 # modules (they await at top level) and the pack: modules declared, written into the build folder so nothing of it is
 # tracked, and run with the TypeScript the SDK installed. Written by node, which gets the paths in the platform's own
 # form (Git bash's /d/a/... is not one on Windows) and escapes them for JSON.
@@ -65,11 +65,11 @@ cmake --build "$build" --target "retroplug-$id-pack" -j "$jobs" || fail "the pac
 
 pack="$build/packs/$id/$version"
 node -e '
-const h = Object.keys(require(process.argv[1]).halves).sort().join(",");
-if (h !== "app,protocol,ui") { console.error("halves are " + h); process.exit(1); }' "$pack/pack.json" ||
-	fail "pack.json's halves are not app, protocol and ui"
+const h = Object.keys(require(process.argv[1]).parts).sort().join(",");
+if (h !== "app,protocol,ui") { console.error("parts are " + h); process.exit(1); }' "$pack/pack.json" ||
+	fail "pack.json's parts are not app, protocol and ui"
 cmp -s "$here/LICENSE" "$pack/LICENSE" || fail "the pack's LICENSE was not staged"
-echo "ci: the halves and the LICENSE are staged"
+echo "ci: the parts and the LICENSE are staged"
 
 mesen="${RETROPLUG_MESEN_PACK:-}"
 if [ -z "$mesen" ]; then

@@ -4,7 +4,7 @@
 import { test, expect } from "retroplug-cli";
 import { app } from "./rig.js";
 
-// The host's shapes, as far as the hooks use them (the app half's integration is what is under test).
+// The host's shapes, as far as the hooks use them (the app part's integration is what is under test).
 type EmulatorHost = any;
 type Host<_K extends string> = any;
 type RenderFacts = any;

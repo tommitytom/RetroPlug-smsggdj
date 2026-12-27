@@ -16,7 +16,7 @@ export function smsggdjRom(version = "0.45", regionNibble = 4): Uint8Array {
   return b;
 }
 
-/** The offsets of a supported build's work RAM the fixtures write (the app half's resolveSmsggdjLayout). */
+/** The offsets of a supported build's work RAM the fixtures write (the app part's resolveSmsggdjLayout). */
 export interface RamLayout {
   song: number;
   name: number;

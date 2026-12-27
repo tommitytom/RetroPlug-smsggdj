@@ -1,6 +1,6 @@
 // What smsggdj's CLI tests share: the ROMs a run is given (`retroplug-cli test test/cli -- --roms <dir>`: the repo's
 // test/roms, which tools/ci.sh passes), the CLI itself as a child (its render tool), the
-// pack's halves by name, and a file of the pack's folder. Not a *.test.ts, so the harness strips it beside the tests
+// pack's parts by name, and a file of the pack's folder. Not a *.test.ts, so the harness strips it beside the tests
 // and runs none of it.
 import { hostArgs, keepAlive, type Session } from "retroplug-cli";
 
@@ -103,8 +103,8 @@ export function wavSamples(bytes: Uint8Array): Float32Array {
   throw new Error("not a WAV with a data chunk");
 }
 
-/** The pack's halves, by name (the CLI's pack loader serves them): the app half's named exports, and the protocol
- *  half's node definitions in its manifest's order. */
+/** The pack's parts, by name (the CLI's pack loader serves them): the app part's named exports, and the protocol
+ *  part's node definitions in its manifest's order. */
 export const app = (): Promise<any> => import("pack:smsggdj/app");
 export const protocolNodes = async (): Promise<any[]> => (await import("pack:smsggdj/protocol")).default;
 

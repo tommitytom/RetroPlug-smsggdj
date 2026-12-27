@@ -1,7 +1,7 @@
 {
   "id": "smsggdj",
   "name": "smsggdj",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "license": "MIT",
   "source": "https://github.com/tommitytom/RetroPlug-smsggdj",
   "requires": {
@@ -14,5 +14,5 @@
     "roles": ["sms-sync"]
   },
   "romRules": [{ "extensions": [".sms", ".gg"], "find": { "text": "SMSGGDJ", "within": [0, 32768] } }],
-  "halves": {}
+  "parts": {}
 }

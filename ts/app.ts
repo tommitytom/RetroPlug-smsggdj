@@ -26,8 +26,8 @@ export default definePackage({
   trackerIntegrations: [smsggdjIntegration],
 });
 
-// The cart's own code, as named exports of this half: its tests (test/cli, test/parity) import only the SDK and the
-// pack's halves, never a path into ts/, so what they hold is what the pack ships. The working-song codec is the host's
+// The cart's own code, as named exports of this part: its tests (test/cli, test/parity) import only the SDK and the
+// pack's parts, never a path into ts/, so what they hold is what the pack ships. The working-song codec is the host's
 // contract module, passed through so a test round-trips this cart's image through the one a project carries.
 export {
   GG_SYNC_IDLE_LEVELS, MARKER_SEARCH_LEN, SMSGGDJ_MARKER, SMS_SYNC_COUNTER_MOD, SMS_SYNC_IDLE_LEVELS,

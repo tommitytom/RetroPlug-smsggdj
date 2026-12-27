@@ -17,7 +17,7 @@ How it builds), and RetroPlug's CI builds it too, at the commit RetroPlug's `.gi
 
 ## The pack
 
-- **TypeScript only**: the app, ui and protocol halves import only RetroPlug's contract modules (`retroplug.requires`:
+- **TypeScript only**: the app, ui and protocol parts import only RetroPlug's contract modules (`retroplug.requires`:
   core, tracker, ui) and zod; its node types are `rp.smsggdj.*`.
 - **`pack.json`'s cart rule is held to `isSmsggdjRom` by `test/cli/rom-rules.test.ts`**: change them together.
 - **`ts/runtime/symbols.generated.ts` is `tools/gen-symbols.mjs`'s**: never hand-edit an offset; a new smsggdj version's
