@@ -2,7 +2,8 @@
 
 Rules only. How packs load, the hosts and the test tiers are RetroPlug's docs
 (https://github.com/tommitytom/RetroPlug, `spec/`); this repo builds on its own against RetroPlug's pack SDK (README,
-How it builds), and RetroPlug's CI builds it too, at the commit RetroPlug's `.github/downstream/smsggdj.json` pins.
+How it builds), and retroplug-packs' `packs-ci` builds it too, at its default branch (or a `source_refs` ref) against a
+chosen RetroPlug commit's SDK.
 
 ## Workflow
 
@@ -35,10 +36,10 @@ How it builds), and RetroPlug's CI builds it too, at the commit RetroPlug's `.gi
 - **A golden mismatch is a real change to the audio, never noise.** `test/parity` runs as its own invocation with
   `RETROPLUG_DETERMINISTIC=1` (the CLI hands every file its parent's environment). The goldens are `linux-x64-gnu13`'s
   bytes: under `RP_PARITY_REQUIRE_TARGET=1` and `RP_RENDER_GOLDEN_REQUIRE_TARGET=1` (the linux-x64 leg here, and
-  RetroPlug's `smsggdj-downstream`) every case must match on target; elsewhere a case must agree with itself. A change
-  of this repo's own that moves a golden re-records it on the target in the same commit.
+  retroplug-packs' `packs-ci`) every case must match on target; elsewhere a case must agree with itself. A change of
+  this repo's own that moves a golden re-records it on the target in the same commit.
 - **The goldens ride RetroPlug's CLI and Mesen.** A RetroPlug or Mesen change that moves them is re-recorded on a branch
-  here against the SDK (and the Mesen) built from that change; RetroPlug points `.github/downstream/smsggdj.json` at the
-  branch commit, so its `smsggdj-downstream` job proves the new goldens; once RetroPlug's run is green and a Mesen
-  release carries any Mesen change, the branch bumps `sdk.json` (and `mesen.json`) and merges to `main`. `main` never
-  holds a golden no green run has proved.
+  here against the SDK (and the Mesen) built from that change; retroplug-packs' `packs-ci`, dispatched against that
+  RetroPlug commit with `source_refs` naming the branch (`smsggdj=<branch>`), proves the new goldens; once RetroPlug's
+  run is green and a Mesen release carries any Mesen change, the branch bumps `sdk.json` (and `mesen.json`) and merges
+  to `main`. `main` never holds a golden no green run has proved.
